@@ -1,0 +1,13 @@
+<h2>Panel de Administración</h2>
+
+<form (ngSubmit)="guardar()">
+  <label for="nota">Nota o configuración rápida:</label>
+  <input
+    id="nota"
+    name="nota"
+    type="text"
+    [(ngModel)]="tituloNota"
+    (input)="marcarCambio()"
+  />
+  <button type="submit">Guardar</button>
+</form>

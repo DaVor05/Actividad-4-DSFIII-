@@ -1,0 +1,15 @@
+<button type="button" (click)="volver()">Volver</button>
+
+@if (cargando()) {
+  <p>Cargando detalle...</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (personaje(); as p) {
+  <section class="detalle">
+    <img [src]="p.image" [alt]="p.name" />
+    <h2>{{ p.name }}</h2>
+    <p><strong>ID:</strong> {{ p.id }}</p>
+    <p><strong>Especie:</strong> {{ p.species }}</p>
+    <p><strong>Estado:</strong> {{ p.status }}</p>
+  </section>
+}
