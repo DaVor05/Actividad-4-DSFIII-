@@ -1,0 +1,13 @@
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <section class="grid-personajes">
+    @for (p of personajes(); track p.id) {
+      <app-tarjeta [personaje]="p" />
+    } @empty {
+      <p>No hay resultados.</p>
+    }
+  </section>
+}
