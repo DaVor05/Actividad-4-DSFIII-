@@ -3,6 +3,26 @@
 } @else if (error()) {
   <p class="error">{{ error() }}</p>
 } @else {
+  <div class="paginacion">
+    <button
+      type="button"
+      [disabled]="!info()?.prev"
+      (click)="irAPagina(paginaActual() - 1)"
+    >
+      Anterior
+    </button>
+
+    <span>Página {{ paginaActual() }} de {{ info()?.pages ?? 1 }}</span>
+
+    <button
+      type="button"
+      [disabled]="!info()?.next"
+      (click)="irAPagina(paginaActual() + 1)"
+    >
+      Siguiente
+    </button>
+  </div>
+
   <section class="grid-personajes">
     @for (p of personajes(); track p.id) {
       <app-tarjeta [personaje]="p" />

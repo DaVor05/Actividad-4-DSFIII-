@@ -17,7 +17,12 @@ export class ApiService {
     );
   }
 
-  getById(id: number): Observable<Personaje> {
-    return this.http.get<Personaje>(`${this.url}/${id}`);
-  }
+    getById(id: number): Observable<Personaje> {
+        return this.http.get<Personaje>(`${this.url}/${id}`).pipe(
+            catchError(err => {
+                console.error(err);
+                return throwError(() => new Error('No se encontró el personaje solicitado.'));
+            })
+        );
+    }
 }
