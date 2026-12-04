@@ -1,10 +1,19 @@
-import { Component } from '@angular/core';
-import { Lista } from './components/lista/lista';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from './services/auth';
 
 @Component({
   selector: 'app-root',
-  imports: [Lista],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {}
+export class App {
+  auth = inject(AuthService);
+  private router = inject(Router);
+
+  cerrarSesion(): void {
+    this.auth.logout();
+    this.router.navigate(['/inicio']);
+  }
+}

@@ -1,9 +1,22 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
   selector: 'app-admin',
-  styleUrl: './admin.css',
+  imports: [FormsModule],
   templateUrl: './admin.html',
+  styleUrl: './admin.css'
 })
-export class Admin {}
+export class Admin {
+  tituloNota = '';
+  hayCambios = false;
+
+  marcarCambio(): void {
+    this.hayCambios = true;
+  }
+
+  guardar(): void {
+    this.hayCambios = false;
+    alert('Cambios guardados.');
+  }
+}
