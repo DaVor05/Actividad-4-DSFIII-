@@ -43,11 +43,15 @@ De cada objeto recibido dentro del arreglo `results`, el componente `Tarjeta` ex
    ```bash
    ng serve
 
-5. **Abrir el navegador en http://localhost:4200/:**
+5. **Estado de Carga:**
+
+<img width="1442" height="734" alt="image" src="https://github.com/user-attachments/assets/74fda8c4-b2ea-4744-8211-8c810ba557f7" />
+
+6. **Abrir el navegador en http://localhost:4200/:**
 
 <img width="1526" height="767" alt="Captura de pantalla 2026-12-03 190405" src="https://github.com/user-attachments/assets/8c3eac00-02f5-4751-b618-0d26fb5eed91" />
 
-6. **Error de Mensaje por URL incorrecto:**
+7. **Error de Mensaje por URL incorrecto:**
 
 <img width="1535" height="862" alt="Captura de pantalla 2026-12-03 190013" src="https://github.com/user-attachments/assets/c720fb23-2e3f-45d5-87a1-df8cc1efe832" />
 
