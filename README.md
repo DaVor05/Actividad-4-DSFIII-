@@ -1,59 +1,62 @@
-# CatalogoApi
+# Catálogo de Personajes - Rick and Morty API
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
+Aplicación web desarrollada en **Angular** como parte de la **Actividad 4.3: Catálogo que consume una API RESTful** (Desarrollo de Software Frontend III), enfocada en el consumo de datos mediante `HttpClient`, el modelado estricto con interfaces TypeScript y la gestión reactiva de estados de carga y error utilizando *Signals*.
 
-## Development server
+---
 
-To start a local development server, run:
+## API Utilizada
 
-```bash
-ng serve
-```
+* **Nombre:** The Rick and Morty API
+* **URL Base:** `https://rickandmortyapi.com/api`
+* **Documentación oficial:** [https://rickandmortyapi.com/documentation](https://rickandmortyapi.com/documentation)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Endpoints Utilizados
 
-## Code scaffolding
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/character?page={pagina}` | Obtiene el listado paginado de personajes junto con los metadatos de paginación (`info` y `results`). |
+| `GET` | `/character/{id}` | Obtiene el detalle de un personaje específico mediante su identificador numérico. |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Campos Mostrados en la Interfaz
 
-```bash
-ng generate component component-name
-```
+De cada objeto recibido dentro del arreglo `results`, el componente `Tarjeta` extrae y muestra los siguientes campos modelados en la interfaz `Personaje`:
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+* **`image`**: Fotografía del personaje.
+* **`name`**: Nombre completo del personaje.
+* **`species`**: Especie a la que pertenece (ej. *Human*, *Alien*).
+* **`status`**: Estado vital actual (*Alive*, *Dead* o *unknown*).
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## Instalación y Ejecución
 
-To build the project run:
+1. **Clonar el repositorio:**
+   ```bash
+   git clone [https://github.com/DaVor05/Actividad-4-DSFIII-.git](https://github.com/DaVor05/Actividad-4-DSFIII-.git)
+   cd catalogo-api
 
-```bash
-ng build
-```
+2. **Instalar las dependencias:**
+   ```bash
+   npm install
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+4. **Ejecutar el servidor de desarrollo:**
+   ```bash
+   ng serve
 
-## Running unit tests
+5. **Estado de Carga:**
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+<img width="1442" height="734" alt="image" src="https://github.com/user-attachments/assets/74fda8c4-b2ea-4744-8211-8c810ba557f7" />
 
-```bash
-ng test
-```
+6. **Abrir el navegador en http://localhost:4200/:**
 
-## Running end-to-end tests
+<img width="1526" height="767" alt="Captura de pantalla 2026-12-03 190405" src="https://github.com/user-attachments/assets/8c3eac00-02f5-4751-b618-0d26fb5eed91" />
 
-For end-to-end (e2e) testing, run:
+7. **Error de Mensaje por URL incorrecto:**
 
-```bash
-ng e2e
-```
+<img width="1535" height="862" alt="Captura de pantalla 2026-12-03 190013" src="https://github.com/user-attachments/assets/c720fb23-2e3f-45d5-87a1-df8cc1efe832" />
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+6. **Si quiere ver los commits descriptivos, utiliza este comando:**
+   ```bash
+   git log --oneline
+   
+<img width="524" height="203" alt="image" src="https://github.com/user-attachments/assets/e5711886-ab06-4536-a3bb-0f97429fe976" />
