@@ -1,4 +1,12 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+  <button
+    class="btn btn-outline-info btn-sm me-2"
+    type="button"
+    (click)="alternarMenuLateral()"
+  >
+    Menú lateral
+  </button>
+
   <a class="navbar-brand" routerLink="/inicio" (click)="cerrarNavEnMovil()">Catálogo API</a>
 
   <button
@@ -43,6 +51,24 @@
     }
   </div>
 </nav>
+
+<aside class="offcanvas-propio bg-dark text-white p-3" [@menuLateral]="estadoMenu">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="m-0">Navegación rápida</h5>
+    <button
+      type="button"
+      class="btn-close btn-close-white"
+      aria-label="Cerrar menú lateral"
+      (click)="cerrarMenuLateral()"
+    ></button>
+  </div>
+  <div class="list-group list-group-flush">
+    <a class="list-group-item list-group-item-action bg-dark text-white" routerLink="/inicio" (click)="cerrarMenuLateral()">Inicio</a>
+    <a class="list-group-item list-group-item-action bg-dark text-white" routerLink="/catalogo" (click)="cerrarMenuLateral()">Catálogo</a>
+    <a class="list-group-item list-group-item-action bg-dark text-white" routerLink="/admin" (click)="cerrarMenuLateral()">Admin</a>
+    <a class="list-group-item list-group-item-action bg-dark text-white" routerLink="/login" (click)="cerrarMenuLateral()">Login</a>
+  </div>
+</aside>
 
 <ng-template #modalCerrarSesion let-modal>
   <div class="modal-header">

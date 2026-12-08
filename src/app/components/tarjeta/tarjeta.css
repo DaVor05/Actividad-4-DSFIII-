@@ -1,0 +1,7 @@
+.entrar {
+  animation: aparecer 300ms ease-out;
+}
+
+.salir {
+  animation: desvanecer 250ms ease-in forwards;
+}
