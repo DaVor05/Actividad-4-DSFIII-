@@ -1,13 +1,27 @@
-<h2>Panel de Administración</h2>
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <h2 class="mb-3">Panel de Administración</h2>
 
-<form (ngSubmit)="guardar()">
-  <label for="nota">Nota o configuración rápida:</label>
-  <input
-    id="nota"
-    name="nota"
-    type="text"
-    [(ngModel)]="tituloNota"
-    (input)="marcarCambio()"
-  />
-  <button type="submit">Guardar</button>
-</form>
+    <form (ngSubmit)="guardar()">
+      <div class="mb-3">
+        <label for="nota" class="form-label">Nota o configuración rápida</label>
+        <input
+          id="nota"
+          name="nota"
+          type="text"
+          class="form-control"
+          [(ngModel)]="tituloNota"
+          (input)="marcarCambio()"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary">Guardar</button>
+    </form>
+
+    @if (hayCambios) {
+      <div class="alert alert-danger mt-3" role="alert">
+        Tienes cambios sin guardar.
+      </div>
+    }
+  </div>
+</div>

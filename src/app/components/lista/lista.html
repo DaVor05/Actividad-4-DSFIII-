@@ -1,33 +1,31 @@
 @if (cargando()) {
   <p>Cargando...</p>
 } @else if (error()) {
-  <p class="error">{{ error() }}</p>
-} @else {
-  <div class="paginacion">
-    <button
-      type="button"
-      [disabled]="!info()?.prev"
-      (click)="irAPagina(paginaActual() - 1)"
-    >
-      Anterior
-    </button>
-
-    <span>Página {{ paginaActual() }} de {{ info()?.pages ?? 1 }}</span>
-
-    <button
-      type="button"
-      [disabled]="!info()?.next"
-      (click)="irAPagina(paginaActual() + 1)"
-    >
-      Siguiente
-    </button>
+  <div class="alert alert-danger" role="alert">
+    {{ error() }}
   </div>
+} @else {
+  @if (info(); as pagInfo) {
+    <div class="d-flex justify-content-center my-3">
+      <ngb-pagination
+        [collectionSize]="pagInfo.count"
+        [pageSize]="20"
+        [page]="paginaActual()"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="alCambiarPagina($event)"
+      />
+    </div>
+  }
 
-  <section class="grid-personajes">
+  <section class="row g-3" [@listaAnimacion]="personajes().length">
     @for (p of personajes(); track p.id) {
-      <app-tarjeta [personaje]="p" />
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3" [@salidaElemento]>
+        <app-tarjeta [personaje]="p" (quitar)="quitarPersonaje($event)" />
+      </div>
     } @empty {
-      <p>No hay resultados.</p>
+      <p class="col-12">No hay resultados.</p>
     }
   </section>
 }

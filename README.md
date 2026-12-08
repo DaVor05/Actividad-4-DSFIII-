@@ -1,62 +1,45 @@
-# Catálogo de Personajes - Rick and Morty API
+# Actividad 4.5 — Interfaz con Bootstrap y Animaciones
 
-Aplicación web desarrollada en **Angular** como parte de la **Actividad 4.3: Catálogo que consume una API RESTful** (Desarrollo de Software Frontend III), enfocada en el consumo de datos mediante `HttpClient`, el modelado estricto con interfaces TypeScript y la gestión reactiva de estados de carga y error utilizando *Signals*.
+## Archivos modificados por `ng add @ng-bootstrap/ng-bootstrap`
+* `package.json`
+* `angular.json`
+* `src/styles.css`
+* `src/app/app.config.ts`
 
----
+## Diseño Responsivo (375 px, 768 px y 1280 px)
+* **375 px (Móvil):**
 
-## API Utilizada
+<img width="332" height="777" alt="Captura de pantalla 2026-12-07 225958" src="https://github.com/user-attachments/assets/cfc32a36-ea87-488a-94e4-bad973c9ef5d" />
 
-* **Nombre:** The Rick and Morty API
-* **URL Base:** `https://rickandmortyapi.com/api`
-* **Documentación oficial:** [https://rickandmortyapi.com/documentation](https://rickandmortyapi.com/documentation)
+* **768 px (Tablet):**
 
-### Endpoints Utilizados
+<img width="692" height="777" alt="Captura de pantalla 2026-12-07 225929" src="https://github.com/user-attachments/assets/b8dd97aa-a02c-471f-a9dc-ec03c5749bbc" />
 
-| Método | Endpoint | Descripción |
+* **1280 px (Escritorio):**
+
+<img width="1532" height="775" alt="Captura de pantalla 2026-12-07 225904" src="https://github.com/user-attachments/assets/5c2c6d52-7756-4417-89fc-a216640f8c1f" />
+
+
+## Directivas de `ng-bootstrap` implementadas
+| Directiva | Componente donde se usa |
+| :--- | :--- |
+| `ngbCollapse` | `App` (`app.html`) — Menú hamburguesa responsivo |
+| `ngbDropdown` | `App` (`app.html`) — Menú desplegable de usuario con "Cerrar sesión" |
+| `NgbModal` | `App` (`app.ts` / `app.html`) — Confirmación al cerrar sesión |
+| `ngbPagination` | `Lista` (`lista.html`) — Paginación sincronizada con `queryParams` |
+
+## Animaciones implementadas
+| Qué se anima | Técnica usada | Componente |
 | :--- | :--- | :--- |
-| `GET` | `/character?page={pagina}` | Obtiene el listado paginado de personajes junto con los metadatos de paginación (`info` y `results`). |
-| `GET` | `/character/{id}` | Obtiene el detalle de un personaje específico mediante su identificador numérico. |
+| Entrada escalonada de tarjetas (`:enter` + `stagger`) | `@angular/animations` (`trigger`, `query`, `stagger`) | `Lista` (`lista.animation.ts` / `lista.html`) |
+| Salida de elemento al quitar (`:leave`) | `@angular/animations` (`trigger`, `transition(':leave')`) | `Lista` (`lista.ts` / `lista.html`) |
+| Menú lateral (`cerrado <=> abierto`) | `@angular/animations` (`state`, `transition`) | `App` (`app.ts` / `app.html`) |
+| Transiciones entre rutas | Angular Router `withViewTransitions()` + CSS keyframes | `app.config.ts` / `styles.css` |
+| Entrada/salida con CSS nativo | Directivas `animate.enter` / `animate.leave` + `@keyframes` | `Tarjeta` (`tarjeta.html` / `tarjeta.css`) |
+| Accesibilidad (`prefers-reduced-motion`) | Media query CSS global | `styles.css` |
 
-### Campos Mostrados en la Interfaz
-
-De cada objeto recibido dentro del arreglo `results`, el componente `Tarjeta` extrae y muestra los siguientes campos modelados en la interfaz `Personaje`:
-
-* **`image`**: Fotografía del personaje.
-* **`name`**: Nombre completo del personaje.
-* **`species`**: Especie a la que pertenece (ej. *Human*, *Alien*).
-* **`status`**: Estado vital actual (*Alive*, *Dead* o *unknown*).
-
----
-
-## Instalación y Ejecución
-
-1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/DaVor05/Actividad-4-DSFIII-.git](https://github.com/DaVor05/Actividad-4-DSFIII-.git)
-   cd catalogo-api
-
-2. **Instalar las dependencias:**
-   ```bash
-   npm install
-
-4. **Ejecutar el servidor de desarrollo:**
-   ```bash
-   ng serve
-
-5. **Estado de Carga:**
-
-<img width="1442" height="734" alt="image" src="https://github.com/user-attachments/assets/74fda8c4-b2ea-4744-8211-8c810ba557f7" />
-
-6. **Abrir el navegador en http://localhost:4200/:**
-
-<img width="1526" height="767" alt="Captura de pantalla 2026-12-03 190405" src="https://github.com/user-attachments/assets/8c3eac00-02f5-4751-b618-0d26fb5eed91" />
-
-7. **Error de Mensaje por URL incorrecto:**
-
-<img width="1535" height="862" alt="Captura de pantalla 2026-12-03 190013" src="https://github.com/user-attachments/assets/c720fb23-2e3f-45d5-87a1-df8cc1efe832" />
-
-6. **Si quiere ver los commits descriptivos, utiliza este comando:**
-   ```bash
-   git log --oneline
-   
-<img width="524" height="203" alt="image" src="https://github.com/user-attachments/assets/e5711886-ab06-4536-a3bb-0f97429fe976" />
+## Comparativo: `@angular/animations` vs. CSS nativo (`animate.enter` / `animate.leave`)
+* **Líneas de código:** `@angular/animations` requiere importar funciones (`trigger`, `state`, `transition`, `animate`, `style`, `query`, `stagger`) y registrar triggers en el decorador `@Component`; con `animate.enter` / `animate.leave` y keyframes CSS se reduce el código en TypeScript y se concentra en clases y reglas CSS.
+* **Facilidad:** CSS nativo es muy directo para animaciones de entrada/salida simples basadas en keyframes, mientras que `@angular/animations` brilla cuando necesitas orquestar estados complejos, `stagger` escalonado o transiciones entre estados con nombre.
+* **Rendimiento:** Las animaciones basadas en `transform` y `opacity` corren de forma fluida en el compositor; CSS nativo evita la sobrecarga del motor de animaciones de Angular para casos sencillos, y `prefers-reduced-motion` desactiva ambas cuando el usuario lo solicita.
+* **Cuándo usar cada uno:** Usar `@angular/animations` para transiciones con estados explícitos (`cerrado <=> abierto`) o secuencias escalonadas (`stagger`), y usar CSS nativo (`animate.enter` / `animate.leave`) para animaciones ligeras y reutilizables de entrada y salida.

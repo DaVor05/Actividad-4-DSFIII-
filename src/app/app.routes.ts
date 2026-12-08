@@ -4,8 +4,8 @@ import { Lista } from './components/lista/lista';
 import { Detalle } from './pages/detalle/detalle';
 import { Login } from './pages/login/login';
 import { NoEncontrado } from './pages/no-encontrado/no-encontrado';
-import { authGuard } from './guards/auth.guard';
-import { cambiosGuard } from './guards/cambios.guard';
+import { authGuard } from './guards/auth-guard';
+import { cambiosGuard } from './guards/cambios-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'inicio', pathMatch: 'full' },
