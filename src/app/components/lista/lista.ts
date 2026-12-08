@@ -1,12 +1,13 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApiService } from '../../services/api';
 import { InfoPaginacion, Personaje } from '../../interfaces/personaje.interface';
 import { Tarjeta } from '../tarjeta/tarjeta';
 
 @Component({
   selector: 'app-lista',
-  imports: [Tarjeta],
+  imports: [Tarjeta, NgbPaginationModule],
   templateUrl: './lista.html',
   styleUrl: './lista.css'
 })
@@ -47,9 +48,9 @@ export class Lista implements OnInit {
     });
   }
 
-  irAPagina(pagina: number): void {
+  alCambiarPagina(nuevaPagina: number): void {
     this.router.navigate([], {
-      queryParams: { pagina },
+      queryParams: { pagina: nuevaPagina },
       queryParamsHandling: 'merge'
     });
   }
